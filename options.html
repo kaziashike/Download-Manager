@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Download Manager Settings</title>
+  <style>
+    :root {
+      --primary-color: #4361ee;
+      --success-color: #06d6a0;
+      --warning-color: #ffd166;
+      --danger-color: #ef476f;
+      --dark-color: #1e1e24;
+      --light-color: #f8f9fa;
+      --gray-color: #6c757d;
+      --border-color: #dee2e6;
+      --card-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      --transition: all 0.3s ease;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f5f7fb;
+      color: #333;
+      line-height: 1.6;
+      padding: 0;
+      margin: 0;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 30px;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .header h1 {
+      color: var(--dark-color);
+      margin-bottom: 10px;
+      font-size: 28px;
+    }
+
+    .header p {
+      color: var(--gray-color);
+      font-size: 16px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 10px;
+      padding: 30px;
+      margin-bottom: 25px;
+      box-shadow: var(--card-shadow);
+    }
+
+    .card-title {
+      font-size: 20px;
+      margin-bottom: 20px;
+      color: var(--dark-color);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .setting-group {
+      margin-bottom: 25px;
+      padding-bottom: 25px;
+      border-bottom: 1px solid #eee;
+    }
+
+    .setting-group:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .setting-label {
+      display: flex;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .setting-label h3 {
+      font-size: 16px;
+      font-weight: 600;
+      margin: 0;
+      color: #495057;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 15px;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      font-size: 15px;
+      transition: var(--transition);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.15);
+    }
+
+    .description {
+      color: var(--gray-color);
+      font-size: 14px;
+      margin-top: 8px;
+      line-height: 1.5;
+    }
+
+    .btn {
+      padding: 12px 24px;
+      border-radius: 6px;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      font-size: 16px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background-color: var(--primary-color);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background-color: #3a56e4;
+      transform: translateY(-2px);
+    }
+
+    .status-message {
+      padding: 15px;
+      border-radius: 6px;
+      margin-top: 20px;
+      display: none;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .status-success {
+      background-color: #e6fcf5;
+      color: #087f5b;
+      border: 1px solid #c3fae8;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 30px;
+      color: var(--gray-color);
+      font-size: 14px;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding: 20px;
+      }
+      
+      .card {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>⚙️ Download Manager Settings</h1>
+      <p>Configure your download preferences</p>
+    </div>
+    
+    <div class="card">
+      <h2 class="card-title">🎛️ Performance Settings</h2>
+      
+      <div class="setting-group">
+        <div class="setting-label">
+          <h3>Maximum Connections per Download</h3>
+        </div>
+        <input type="number" id="maxConnections" class="form-control" min="1" max="16" value="4">
+        <div class="description">
+          Number of simultaneous connections to use for each download. Higher values may improve speed but consume more system resources.
+        </div>
+      </div>
+      
+      <div class="setting-group">
+        <div class="setting-label">
+          <h3>Chunk Size (KB)</h3>
+        </div>
+        <input type="number" id="chunkSize" class="form-control" min="32" max="8192" value="1024">
+        <div class="description">
+          Size of each download chunk in kilobytes. Larger chunks may be more efficient for large files.
+        </div>
+      </div>
+    </div>
+    
+    <div class="card">
+      <h2 class="card-title">📂 Storage Settings</h2>
+      
+      <div class="setting-group">
+        <div class="setting-label">
+          <h3>Download Path</h3>
+        </div>
+        <input type="text" id="downloadPath" class="form-control" placeholder="e.g., 'My Downloads' or 'Folder/Subfolder'">
+        <div class="description">
+          Specify a custom folder path where downloads will be saved. Leave empty to use the default download directory. Path is relative to your default download directory.
+        </div>
+      </div>
+    </div>
+    
+    <button class="btn btn-primary" id="saveBtn">
+      💾 Save Settings
+    </button>
+    
+    <div class="status-message" id="statusMessage"></div>
+    
+    <div class="footer">
+      <p>Multi-Connection Download Manager v1.0</p>
+    </div>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

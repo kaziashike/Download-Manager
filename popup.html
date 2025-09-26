@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Download Manager</title>
+  <style>
+    :root {
+      --primary-color: #4361ee;
+      --success-color: #06d6a0;
+      --warning-color: #ffd166;
+      --danger-color: #ef476f;
+      --dark-color: #1e1e24;
+      --light-color: #f8f9fa;
+      --gray-color: #6c757d;
+      --border-color: #dee2e6;
+      --card-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      --transition: all 0.3s ease;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      width: 450px;
+      min-height: 400px;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f5f7fb;
+      color: #333;
+      padding: 0;
+    }
+
+    .header {
+      background: linear-gradient(135deg, var(--primary-color), #3a0ca3);
+      color: white;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: var(--card-shadow);
+    }
+
+    .header h1 {
+      font-size: 18px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      padding: 8px 16px;
+      border-radius: 6px;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+    }
+
+    .btn-primary {
+      background-color: var(--primary-color);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background-color: #3a56e4;
+      transform: translateY(-2px);
+    }
+
+    .btn-danger {
+      background-color: var(--danger-color);
+      color: white;
+    }
+
+    .btn-danger:hover {
+      background-color: #e03e65;
+      transform: translateY(-2px);
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 13px;
+    }
+
+    .container {
+      padding: 20px;
+    }
+
+    .download-form {
+      background: white;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: var(--card-shadow);
+      display: none;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 500;
+      color: #495057;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      font-size: 14px;
+      transition: var(--transition);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.15);
+    }
+
+    .form-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .downloads-section h2 {
+      font-size: 18px;
+      margin-bottom: 16px;
+      color: var(--dark-color);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .downloads-list {
+      max-height: 300px;
+      overflow-y: auto;
+    }
+
+    .download-item {
+      background: white;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+      border-left: 4px solid var(--primary-color);
+      transition: var(--transition);
+    }
+
+    .download-item:hover {
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      transform: translateY(-2px);
+    }
+
+    .download-item.status-completed {
+      border-left-color: var(--success-color);
+    }
+
+    .download-item.status-error {
+      border-left-color: var(--danger-color);
+    }
+
+    .download-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 10px;
+    }
+
+    .download-filename {
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--dark-color);
+      flex: 1;
+      margin-right: 10px;
+      word-break: break-word;
+    }
+
+    .download-status {
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .status-starting {
+      background-color: #e2f3ff;
+      color: #1c7ed6;
+    }
+
+    .status-downloading {
+      background-color: #e7f5ff;
+      color: var(--primary-color);
+    }
+
+    .status-completed {
+      background-color: #e6fcf5;
+      color: #087f5b;
+    }
+
+    .status-error {
+      background-color: #fff5f5;
+      color: #c92a2a;
+    }
+
+    .status-cancelled {
+      background-color: #fff9db;
+      color: #e67700;
+    }
+
+    .download-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--gray-color);
+      margin-bottom: 12px;
+    }
+
+    .progress-container {
+      margin-bottom: 12px;
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+
+    .progress-bar {
+      height: 8px;
+      background-color: #e9ecef;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary-color), #3a0ca3);
+      border-radius: 4px;
+      transition: width 0.3s ease;
+    }
+
+    .download-actions {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--gray-color);
+    }
+
+    .empty-state i {
+      font-size: 48px;
+      margin-bottom: 16px;
+      color: #ced4da;
+    }
+
+    .empty-state p {
+      margin: 0;
+      font-size: 16px;
+    }
+
+    .spinner {
+      width: 20px;
+      height: 20px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      border-top-color: white;
+      animation: spin 1s linear infinite;
+      display: inline-block;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>📥 Download Manager</h1>
+    <button class="btn btn-primary" id="addDownloadBtn">
+      <span>➕</span> Add Download
+    </button>
+  </div>
+  
+  <div class="container">
+    <div class="download-form" id="downloadForm">
+      <div class="form-group">
+        <label for="downloadUrl">Download URL</label>
+        <input type="url" id="downloadUrl" class="form-control" placeholder="https://example.com/file.zip" required>
+      </div>
+      
+      <div class="form-group">
+        <label for="downloadFilename">Filename (optional)</label>
+        <input type="text" id="downloadFilename" class="form-control" placeholder="file.zip">
+      </div>
+      
+      <div class="form-actions">
+        <button class="btn btn-sm" id="cancelFormBtn">Cancel</button>
+        <button class="btn btn-primary btn-sm" id="submitFormBtn">
+          <span class="spinner hidden" id="submitSpinner"></span>
+          Start Download
+        </button>
+      </div>
+    </div>
+    
+    <div class="downloads-section">
+      <h2>⬇️ Active Downloads</h2>
+      <div class="downloads-list" id="downloadsList">
+        <div class="empty-state" id="emptyState">
+          <div>📭</div>
+          <p>No active downloads</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
